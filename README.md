@@ -19,7 +19,7 @@ A clickable, front-end-only prototype of **Rhythm Haven**, a fictional Malaysian
 |---|---|
 | GitHub Repository | https://github.com/Elliott7710/Rhythm_Haven |
 | Live Demo | https://tubular-gelato-f6255a.netlify.app |
-| Slide Deck | https://www.canva.com/design/DAHY5-LhEpg/wp192d15JSnOJOTddGODCQ/edit?ui=eyJBIjp7fX0 |
+| Slide Deck | https://canva.link/z6domerctlsjikw |
 
 
 
