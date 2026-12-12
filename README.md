@@ -2,7 +2,26 @@
 
 A clickable, front-end-only prototype of **Rhythm Haven**, a fictional Malaysian music streaming start-up ("a home for every sound"). Built for the *Systems Analysis and Design* (AAPP017-4-1-SYAD) group assignment at Asia Pacific University.
 
+## Team Information
+| Field | Details |
+|---|---|
+| **Module Code** | AAPP017-4-1-SYAD – Systems Analysis and Design |
+| **Intake Code** | UCDF2607ICT |
+| **Group No.** |  T11_Group 2  |
+| **Team Leader** | Soo Jun Hin |
+| **University** | Asia Pacific University (APU) |
+| **Number of Members** | 5 |
+
 > **Prototype only.** There is no back-end. All data is fake and saved in your own browser (`localStorage`). Rhythm Haven is a fictional case-study company, and no real payments, emails or accounts are involved.
+
+## Links
+| Resource | Link |
+|---|---|
+| GitHub Repository | https://github.com/Elliott7710/Rhythm_Haven |
+| Live Demo | https://tubular-gelato-f6255a.netlify.app |
+| Slide Deck | https://www.canva.com/design/DAHY5-LhEpg/wp192d15JSnOJOTddGODCQ/edit?ui=eyJBIjp7fX0 |
+
+
 
 ## What it shows
 
