@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>Artist studio — Rhythm Haven</title>
+    <meta name="description" content="Request Artist or Labelling Company access, submit music and see your stats." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Main navigation">
+        <a href="./index.html">HOME</a>
+        <a href="./subscription.html">PLANS</a>
+        <a href="./artist.html" aria-current="page">ARTIST STUDIO</a>
+        <a href="./profile.html">PROFILE</a>
+        <a href="./user.html" data-signout>SIGN OUT</a>
+      </nav>
+    </header>
+
+    <main class="inner-main" id="main">
+      <div id="artist-root">
+        <section class="page-intro">
+          <p class="eyebrow">FOR ARTISTS AND LABELS</p>
+          <h1>Made here,<br />heard everywhere.</h1>
+          <p>Every member starts as a Normal User. Artists and labelling companies are verified by RH staff before they can upload.</p>
+        </section>
+
+        <section class="membership-card" aria-labelledby="role-title">
+          <div><p class="eyebrow">YOUR ACCESS</p><h2 id="role-title">Privileges</h2><p id="role-status" role="status" aria-live="polite"></p></div>
+        </section>
+
+        <section class="dashboard-panel" id="request-panel" aria-labelledby="request-title">
+          <p class="eyebrow">REQUEST ACCESS</p>
+          <h2 id="request-title">Verify me as an artist or label.</h2>
+          <form id="request-form" class="settings-form">
+            <div class="two-fields">
+              <label class="form-field"><span>I am a</span><select id="request-role" name="role"><option>Artist</option><option>Labelling Company</option></select></label>
+              <label class="form-field"><span>Stage name or company name</span><input name="stage" type="text" required /></label>
+            </div>
+            <div class="two-fields">
+              <label class="form-field"><span>Identity document type</span><select name="idtype"><option>MyKad</option><option>Passport</option><option>Company registration (SSM)</option></select></label>
+              <label class="form-field"><span>Identity document (picture or scan)</span><input name="idfile" type="file" accept="image/*,.pdf" required /></label>
+            </div>
+            <label class="form-field"><span>Proof of ownership (link to your music on another platform or distributor)</span><input name="proof" type="text" placeholder="https://" required /></label>
+            <label class="form-field" id="label-reg-field" hidden><span>Label registration number</span><input id="label-reg" name="labelreg" type="text" /></label>
+            <p class="prototype-note">Prototype: files are not uploaded. Never type ID numbers into this demo.</p>
+            <button class="mini-button" type="submit">Send request to RH staff</button>
+          </form>
+        </section>
+
+        <div id="studio" hidden>
+          <section class="stat-grid" aria-label="Your statistics">
+            <article class="stat-card"><span>TOTAL STREAMS</span><strong id="st-streams"></strong><small>All time (sample)</small></article>
+            <article class="stat-card"><span>MONTHLY LISTENERS</span><strong id="st-listeners"></strong><small>Sample data</small></article>
+            <article class="stat-card"><span id="st-extra-label"></span><strong id="st-extra"></strong><small>Sample data</small></article>
+          </section>
+          <section class="dashboard-panel" aria-labelledby="studio-title">
+            <p class="eyebrow">SUBMIT MUSIC</p>
+            <h2 id="studio-title">Artist studio</h2>
+            <form id="submit-form" class="settings-form">
+              <label class="form-field" id="on-behalf-field" hidden><span>Submit on behalf of</span>
+                <select name="onbehalf"><option>Kumpulan Awan</option><option>Dina Aziz</option><option>Hafiz &amp; The Lanterns</option><option>Sari Malam</option></select></label>
+              <div class="two-fields">
+                <label class="form-field"><span>Title</span><input name="title" type="text" required /></label>
+                <label class="form-field"><span>Type</span><select name="kind"><option>Single</option><option>Album</option><option>EP</option></select></label>
+              </div>
+              <div class="two-fields">
+                <label class="form-field"><span>Genre</span><select name="genre"><option>Indie</option><option>Malay pop</option><option>Traditional Malay</option><option>K-pop</option><option>Hip-hop</option><option>Classical</option></select></label>
+                <label class="form-field"><span>Language</span><select name="language"><option>Bahasa Melayu</option><option>English</option><option>Korean</option><option>Mandarin</option><option>Instrumental</option></select></label>
+              </div>
+              <label class="form-field"><span>Lyrics</span><textarea name="lyrics" rows="4"></textarea></label>
+              <label class="form-field"><span>Profile information (short bio)</span><textarea name="bio" rows="3"></textarea></label>
+              <button class="mini-button" type="submit">Send for review</button>
+            </form>
+            <p class="action-feedback" id="submit-feedback" role="status" aria-live="polite"></p>
+          </section>
+          <section class="dashboard-panel" aria-labelledby="mine-title">
+            <h2 id="mine-title">Your submissions</h2>
+            <div class="table-wrap"><table class="staff-table"><caption class="visually-hidden">Your submissions</caption>
+              <thead><tr><th scope="col">RELEASE</th><th scope="col">ARTIST</th><th scope="col">GENRE</th><th scope="col">STATUS</th></tr></thead><tbody id="mine-body"></tbody></table></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / ARTIST STUDIO</span>
+      <a href="./logstaff.html">STAFF DESK <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

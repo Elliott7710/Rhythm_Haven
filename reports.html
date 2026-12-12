@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>Manager reports — Rhythm Haven</title>
+    <meta name="description" content="Standard Rhythm Haven manager reports, ready to print." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page" data-requires="manager">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Staff navigation">
+        <a href="./staff.html">STAFF DESK</a>
+        <a href="./reports.html" id="nav-reports" aria-current="page">REPORTS</a>
+        <a href="./index.html">LISTENER SITE</a>
+        <a href="./logstaff.html" data-staff-signout>SIGN OUT</a>
+      </nav>
+    </header>
+
+    <main class="inner-main report-main" id="main">
+      <div id="denied" class="dashboard-panel" hidden>
+        <p class="eyebrow">MANAGER ACCESS ONLY</p>
+        <h2>Reports are for managers.</h2>
+        <p class="panel-note">You are signed in as staff. Sign in again as a Manager to open the reports.</p>
+        <a class="mini-button" href="./logstaff.html" data-staff-signout>Sign in as manager</a>
+      </div>
+      <div id="gated">
+        <section class="page-intro">
+          <p class="eyebrow">MANAGER / STANDARD REPORTS</p>
+          <h1>Reports.</h1>
+          <p>Sample numbers plus anything that happened in this prototype. Use Print to save a copy as PDF.</p>
+          <div class="button-row no-print"><button class="mini-button" id="btn-report-print" type="button">Print / save as PDF</button></div>
+        </section>
+        <div id="report-root">
+          <div class="stat-grid" aria-label="Headline numbers">
+            <article class="stat-card"><span>FREE MEMBERS</span><strong id="rp-free"></strong><small>Basic plan</small></article>
+            <article class="stat-card"><span>PREMIUM MEMBERS</span><strong id="rp-premium"></strong><small>Paid or on trial</small></article>
+            <article class="stat-card"><span>REVENUE THIS MONTH</span><strong id="rp-revenue"></strong><small>Subscription payments</small></article>
+          </div>
+
+          <section class="dashboard-panel" aria-labelledby="r1">
+            <h2 id="r1">Most streamed</h2>
+            <div class="report-grid">
+              <div><h3>Songs</h3><div class="table-wrap"><table class="staff-table compact"><thead><tr><th scope="col">#</th><th scope="col">SONG</th><th scope="col">ARTIST</th><th scope="col">STREAMS</th></tr></thead><tbody id="songs-body"></tbody></table></div></div>
+              <div><h3>Albums</h3><div class="table-wrap"><table class="staff-table compact"><thead><tr><th scope="col">#</th><th scope="col">ALBUM</th><th scope="col">ARTIST</th><th scope="col">STREAMS</th></tr></thead><tbody id="albums-body"></tbody></table></div></div>
+              <div><h3>Artists</h3><div class="table-wrap"><table class="staff-table compact"><thead><tr><th scope="col">#</th><th scope="col">ARTIST</th><th scope="col">STREAMS</th><th scope="col">LISTENERS</th></tr></thead><tbody id="artists-body"></tbody></table></div></div>
+            </div>
+            <p class="prototype-note">Total streams this month: <strong id="rp-streams"></strong> (sample data)</p>
+          </section>
+
+          <section class="dashboard-panel" aria-labelledby="r2">
+            <h2 id="r2">Subscription payments and revenue</h2>
+            <ul class="bar-list" id="revenue-bars" aria-label="Revenue per month in ringgit"></ul>
+            <p class="prototype-note">Revenue in RM per month (sample data plus payments made in this prototype).</p>
+          </section>
+
+          <section class="dashboard-panel" aria-labelledby="r3">
+            <div class="section-heading"><h2 id="r3">Listening hours</h2>
+              <label class="no-print select-inline"><span class="visually-hidden">Report period</span><select id="rep-period"><option>Week</option><option selected>Month</option><option>Year</option></select></label></div>
+            <ul class="bar-list" id="hours-bars" aria-label="Listening hours by genre"></ul>
+            <p class="prototype-note" id="hours-caption"></p>
+          </section>
+
+          <section class="dashboard-panel" aria-labelledby="r4">
+            <h2 id="r4">Artists and labelling companies</h2>
+            <div class="table-wrap"><table class="staff-table compact"><thead><tr><th scope="col">NAME</th><th scope="col">TYPE</th><th scope="col">TRACKS</th><th scope="col">STATUS</th></tr></thead><tbody id="accounts-body"></tbody></table></div>
+            <h3>Submitted content</h3>
+            <div class="table-wrap"><table class="staff-table compact"><thead><tr><th scope="col">TITLE</th><th scope="col">ARTIST</th><th scope="col">TYPE</th><th scope="col">STATUS</th></tr></thead><tbody id="content-body"></tbody></table></div>
+          </section>
+
+          <section class="dashboard-panel" aria-labelledby="r5">
+            <p class="eyebrow">SUSTAINABILITY INDICATORS</p>
+            <h2 id="r5">Our footprint and fairness.</h2>
+            <dl class="summary-list">
+              <div><dt>Paperless e-receipts issued</dt><dd id="sus-receipts"></dd></div>
+              <div><dt>Paper sheets avoided (assumes 1 sheet per receipt)</dt><dd id="sus-paper"></dd></div>
+              <div><dt>Data-saver mode usage</dt><dd id="sus-saver"></dd></div>
+            </dl>
+            <h3>Artist payout summary</h3>
+            <div class="table-wrap"><table class="staff-table compact"><thead><tr><th scope="col">GROUP</th><th scope="col">STREAMS</th><th scope="col">PAYOUT</th><th scope="col">PER 1,000 STREAMS</th></tr></thead><tbody id="payout-body"></tbody></table></div>
+            <p class="prototype-note">Both groups are paid at the same rate per stream (sample figure), which keeps independent artists fairly rewarded.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / MANAGER REPORTS</span>
+      <a href="./staff.html">STAFF DESK <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

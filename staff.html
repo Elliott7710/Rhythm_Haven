@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>Staff desk — Rhythm Haven</title>
+    <meta name="description" content="Rhythm Haven staff desk: add music, verify privileges, process payments and review releases." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page" data-requires="staff">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Staff navigation">
+        <a href="./staff.html" aria-current="page">STAFF DESK</a>
+        <a href="./reports.html" id="nav-reports">REPORTS</a>
+        <a href="./index.html">LISTENER SITE</a>
+        <a href="./logstaff.html" data-staff-signout>SIGN OUT</a>
+      </nav>
+    </header>
+
+    <main class="inner-main staff-main" id="main">
+      <section class="page-intro">
+        <p class="eyebrow">STAFF WORKSPACE / DEMO DATA</p>
+        <h1>Good day,<br /><span data-staff-name>Haven team</span>.</h1>
+        <p>Add music, check who can upload, confirm payments and review new releases. All actions on this page are a local prototype.</p>
+      </section>
+
+      <div id="staff-tabs">
+        <div class="tab-list" role="tablist" aria-label="Staff tasks">
+          <button role="tab" id="tab-overview" aria-controls="panel-overview" type="button">Overview</button>
+          <button role="tab" id="tab-music" aria-controls="panel-music" type="button">Add music</button>
+          <button role="tab" id="tab-privileges" aria-controls="panel-privileges" type="button">Verify privileges</button>
+          <button role="tab" id="tab-payments" aria-controls="panel-payments" type="button">Payments</button>
+          <button role="tab" id="tab-releases" aria-controls="panel-releases" type="button">Release review</button>
+        </div>
+
+        <section role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+          <div class="stat-grid" aria-label="Service overview">
+            <article class="stat-card"><span>ACTIVE LISTENERS</span><strong>1,248</strong><small>+8.4% this month</small></article>
+            <article class="stat-card"><span>PREMIUM MEMBERS</span><strong>184</strong><small>14.7% of listeners</small></article>
+            <article class="stat-card"><span>E-RECEIPTS ISSUED</span><strong id="st-receipts">612</strong><small>Paperless</small></article>
+            <article class="stat-card"><span>PRIVILEGE REQUESTS</span><strong id="st-priv">3</strong><small>Waiting for review</small></article>
+            <article class="stat-card"><span>PAYMENTS TO CONFIRM</span><strong id="st-pay">3</strong><small>Bank transfers</small></article>
+            <article class="stat-card"><span>RELEASES TO REVIEW</span><strong id="st-rel">3</strong><small>Independent submissions</small></article>
+          </div>
+          <section class="dashboard-panel" aria-labelledby="members-title">
+            <div class="section-heading"><div><p class="eyebrow">MEMBER SNAPSHOT</p><h2 id="members-title">Listener plans</h2></div></div>
+            <div class="member-list">
+              <article class="member-row"><div><strong>Nur Aina</strong><span>aina.demo@example.com</span></div><span class="member-plan">Premium</span><button type="button" class="quiet-button" data-demo-plan>Change to Basic</button></article>
+              <article class="member-row"><div><strong>Daniel Lim</strong><span>daniel.demo@example.com</span></div><span class="member-plan">Basic</span><button type="button" class="quiet-button" data-demo-plan>Change to Premium</button></article>
+              <article class="member-row"><div><strong>Farah N.</strong><span>farah.demo@example.com</span></div><span class="member-plan">Basic</span><button type="button" class="quiet-button" data-demo-plan>Change to Premium</button></article>
+            </div>
+          </section>
+        </section>
+
+        <section role="tabpanel" id="panel-music" aria-labelledby="tab-music" tabindex="0" hidden>
+          <section class="dashboard-panel" aria-labelledby="music-title">
+            <p class="eyebrow">CONTENT MANAGEMENT</p>
+            <h2 id="music-title">Add music information.</h2>
+            <form id="music-form" class="settings-form">
+              <div class="two-fields">
+                <label class="form-field"><span>Artist</span><input name="artist" type="text" list="artist-list" required /></label>
+                <label class="form-field"><span>Album (leave empty for a single)</span><input name="album" type="text" /></label>
+              </div>
+              <datalist id="artist-list"><option value="Noh Salleh"></option><option value="Luna Lee"></option><option value="Maya Kecil"></option><option value="Midnight Fusic"></option></datalist>
+              <div class="two-fields">
+                <label class="form-field"><span>Track title</span><input name="track" type="text" required /></label>
+                <label class="form-field"><span>Release date</span><input name="date" type="date" required /></label>
+              </div>
+              <div class="two-fields">
+                <label class="form-field"><span>Genre</span><select name="genre"><option>Indie</option><option>Malay pop</option><option>Traditional Malay</option><option>K-pop</option><option>Hip-hop</option><option>Classical</option><option>Podcast</option></select></label>
+                <label class="form-field"><span>Language</span><select name="language"><option>Bahasa Melayu</option><option>English</option><option>Korean</option><option>Mandarin</option><option>Instrumental</option></select></label>
+              </div>
+              <label class="form-field"><span>Lyrics</span><textarea name="lyrics" rows="5" placeholder="Paste or type the lyrics (optional for instrumentals)"></textarea></label>
+              <label class="form-field"><span>Cover image</span><input id="cover-file" type="file" accept="image/*" /></label>
+              <img id="cover-preview" class="cover-preview" alt="Preview of the chosen cover" hidden />
+              <button class="mini-button" type="submit">Add to catalogue</button>
+            </form>
+            <p class="action-feedback" id="music-feedback" role="status" aria-live="polite"></p>
+          </section>
+          <section class="dashboard-panel" aria-labelledby="catalogue-title">
+            <h2 id="catalogue-title">Added by staff and approved releases</h2>
+            <div class="table-wrap"><table class="staff-table"><caption class="visually-hidden">Published catalogue items</caption>
+              <thead><tr><th scope="col">TITLE</th><th scope="col">ARTIST</th><th scope="col">GENRE</th><th scope="col">STATUS</th></tr></thead>
+              <tbody id="catalogue-body"></tbody></table></div>
+          </section>
+        </section>
+
+        <section role="tabpanel" id="panel-privileges" aria-labelledby="tab-privileges" tabindex="0" hidden>
+          <section class="dashboard-panel" aria-labelledby="priv-title">
+            <p class="eyebrow">NORMAL USER / ARTIST / LABELLING COMPANY</p>
+            <h2 id="priv-title">Verify user privileges.</h2>
+            <p class="panel-note">Artist and Labelling Company requests need identity details and proof of ownership or label registration. Approve or reject each one.</p>
+            <div class="table-wrap"><table class="staff-table"><caption class="visually-hidden">Privilege requests</caption>
+              <thead><tr><th scope="col">USER</th><th scope="col">REQUESTED</th><th scope="col">SUPPORTING INFORMATION</th><th scope="col">STATUS</th><th scope="col">ACTION</th></tr></thead>
+              <tbody id="priv-body"></tbody></table></div>
+            <p class="action-feedback" id="priv-feedback" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+
+        <section role="tabpanel" id="panel-payments" aria-labelledby="tab-payments" tabindex="0" hidden>
+          <section class="dashboard-panel" aria-labelledby="pay-title">
+            <p class="eyebrow">PAYMENTS / E-RECEIPTS / LOYALTY POINTS</p>
+            <h2 id="pay-title">Process payment.</h2>
+            <p class="panel-note">Online card, FPX and e-wallet payments are confirmed automatically. Bank transfers wait here. Processing generates a paperless e-receipt and adds loyalty points (1 point per RM 1).</p>
+            <div class="table-wrap"><table class="staff-table"><caption class="visually-hidden">Payments</caption>
+              <thead><tr><th scope="col">MEMBER</th><th scope="col">PLAN</th><th scope="col">AMOUNT</th><th scope="col">METHOD</th><th scope="col">STATUS</th><th scope="col">ACTION</th></tr></thead>
+              <tbody id="pay-body"></tbody></table></div>
+            <p class="action-feedback" id="pay-feedback" role="status" aria-live="polite"></p>
+          </section>
+          <section class="dashboard-panel" aria-labelledby="log-title">
+            <h2 id="log-title">Recent e-receipts</h2>
+            <div class="table-wrap"><table class="staff-table"><caption class="visually-hidden">Recent receipts</caption>
+              <thead><tr><th scope="col">RECEIPT</th><th scope="col">MEMBER</th><th scope="col">TOTAL</th><th scope="col">POINTS</th><th scope="col">PROCESSED BY</th></tr></thead>
+              <tbody id="receipt-log"></tbody></table></div>
+          </section>
+        </section>
+
+        <section role="tabpanel" id="panel-releases" aria-labelledby="tab-releases" tabindex="0" hidden>
+          <section class="dashboard-panel" aria-labelledby="review-title">
+            <p class="eyebrow">COMMUNITY CATALOGUE</p>
+            <h2 id="review-title">Release review.</h2>
+            <div class="table-wrap"><table class="staff-table"><caption class="visually-hidden">Release review queue</caption>
+              <thead><tr><th scope="col">RELEASE</th><th scope="col">ARTIST</th><th scope="col">GENRE</th><th scope="col">STATUS</th><th scope="col">ACTION</th></tr></thead>
+              <tbody id="rel-body"></tbody></table></div>
+            <p class="action-feedback" id="rel-feedback" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+      </div>
+      <p class="prototype-note">Sample counts and member details are fictional. Staff actions are saved in this browser only.</p>
+    </main>
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / STAFF DESK</span>
+      <a href="./index.html">BACK TO LISTENING <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

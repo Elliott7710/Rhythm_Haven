@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>My profile — Rhythm Haven</title>
+    <meta name="description" content="View your Rhythm Haven plan, points and receipts, and manage accessibility and privacy settings." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Main navigation">
+        <a href="./index.html">HOME</a>
+        <a href="./subscription.html">PLANS</a>
+        <a href="./artist.html">ARTIST STUDIO</a>
+        <a href="./profile.html" aria-current="page">PROFILE</a>
+        <a href="./user.html" data-signout>SIGN OUT</a>
+      </nav>
+    </header>
+
+    <main class="inner-main profile-main" id="main">
+      <section class="page-intro profile-intro">
+        <p class="eyebrow">YOUR ACCOUNT / PROFILE</p>
+        <h1>Your haven,<br /><span id="profile-heading-name">listener</span>.</h1>
+        <p>Keep your details, plan, accessibility and privacy choices up to date.</p>
+      </section>
+
+      <section class="membership-card" aria-labelledby="membership-title">
+        <div>
+          <p class="eyebrow">CURRENT MEMBERSHIP</p>
+          <h2 id="membership-title"><span id="profile-plan">Basic</span> <span class="plan-state" id="profile-plan-state">ACTIVE</span></h2>
+          <p id="plan-description">Your free plan is ready for every sound.</p>
+        </div>
+        <a class="text-link" href="./subscription.html">VIEW PLANS <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <div class="stat-grid profile-stats">
+        <article class="stat-card"><span>LOYALTY POINTS</span><strong id="profile-points"></strong><small id="profile-level"></small></article>
+        <article class="stat-card"><span>LISTENING HOURS</span><strong id="listen-hours"></strong><small>This year</small></article>
+        <article class="stat-card"><span>YEAR WRAPPED</span><strong>2026</strong><small><a class="text-link" href="./wrapped.html">See your Wrapped ↗</a></small></article>
+      </div>
+
+      <div class="profile-grid">
+        <section class="dashboard-panel" aria-labelledby="details-title">
+          <p class="eyebrow">PERSONAL DETAILS</p>
+          <h2 id="details-title">Edit your name.</h2>
+          <form id="profile-form" class="settings-form">
+            <label class="form-field"><span>Display name</span><input id="display-name" name="name" type="text" autocomplete="name" minlength="2" required /></label>
+            <button class="mini-button" type="submit">Save name</button>
+          </form>
+          <p class="action-feedback" id="profile-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="dashboard-panel" aria-labelledby="password-title">
+          <p class="eyebrow">SECURITY / DEMO ONLY</p>
+          <h2 id="password-title">Change password.</h2>
+          <form id="password-form" class="settings-form">
+            <label class="form-field"><span>New password</span><input name="password" type="password" autocomplete="new-password" minlength="8" required /></label>
+            <label class="form-field"><span>Confirm new password</span><input name="confirm-password" type="password" autocomplete="new-password" minlength="8" required /></label>
+            <button class="mini-button" type="submit">Update password</button>
+          </form>
+          <p class="action-feedback" id="password-message" role="status" aria-live="polite"></p>
+          <p class="prototype-note">The prototype checks your new password but never stores it.</p>
+        </section>
+
+        <section class="dashboard-panel" aria-labelledby="a11y-title">
+          <p class="eyebrow">ACCESSIBILITY</p>
+          <h2 id="a11y-title">Make it comfortable.</h2>
+          <fieldset class="choice-set">
+            <legend>Text size</legend>
+            <div class="choice-grid">
+              <label class="choice-card"><input type="radio" name="text-size" value="" /><span><strong>Normal</strong></span></label>
+              <label class="choice-card"><input type="radio" name="text-size" value="large" /><span><strong>Large</strong></span></label>
+              <label class="choice-card"><input type="radio" name="text-size" value="xlarge" /><span><strong>Extra large</strong></span></label>
+            </div>
+          </fieldset>
+          <label class="check-label setting-row"><input id="a11y-contrast" type="checkbox" /> High contrast colours</label>
+          <label class="check-label setting-row"><input id="a11y-motion" type="checkbox" /> Reduce motion and animation (also saves energy)</label>
+          <p class="action-feedback" id="a11y-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="dashboard-panel" aria-labelledby="privacy-title">
+          <p class="eyebrow">PRIVACY AND DATA</p>
+          <h2 id="privacy-title">You are in control.</h2>
+          <label class="check-label setting-row"><input id="priv-personalise" type="checkbox" /> Use my listening for Year Wrapped and recommendations</label>
+          <label class="check-label setting-row"><input id="priv-analytics" type="checkbox" /> Share anonymous usage statistics (helps RH measure energy use)</label>
+          <div class="button-row">
+            <button class="mini-button" id="btn-export" type="button">Download my data</button>
+            <button class="plan-button plan-button-secondary" id="btn-delete" type="button">Delete my data</button>
+          </div>
+          <p class="action-feedback" id="priv-message" role="status" aria-live="polite"></p>
+          <p class="prototype-note">RH only keeps what the service needs. Card details are never stored.</p>
+        </section>
+      </div>
+
+      <section class="dashboard-panel" aria-labelledby="receipts-title">
+        <p class="eyebrow">PAPERLESS</p>
+        <h2 id="receipts-title">Your e-receipts</h2>
+        <div class="table-wrap"><table class="staff-table"><caption class="visually-hidden">Your receipts</caption>
+          <thead><tr><th scope="col">RECEIPT</th><th scope="col">DATE</th><th scope="col">PLAN</th><th scope="col">TOTAL</th><th scope="col">OPEN</th></tr></thead>
+          <tbody id="receipts-body"></tbody></table></div>
+      </section>
+    </main>
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / YOUR ACCOUNT</span>
+      <a href="./logstaff.html">STAFF DESK <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>Year Wrapped — Rhythm Haven</title>
+    <meta name="description" content="Your personal 2026 listening summary." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Main navigation">
+        <a href="./index.html">HOME</a>
+        <a href="./subscription.html">PLANS</a>
+        <a href="./artist.html">ARTIST STUDIO</a>
+        <a href="./profile.html" aria-current="page">PROFILE</a>
+        <a href="./user.html" data-signout>SIGN OUT</a>
+      </nav>
+    </header>
+
+    <main class="inner-main wrapped-main" id="main">
+      <div id="wrapped-off" class="dashboard-panel" hidden>
+        <p class="eyebrow">YEAR WRAPPED / OFF</p>
+        <h2>Year Wrapped is switched off.</h2>
+        <p class="panel-note">You chose not to use your listening for Year Wrapped. You can change this any time.</p>
+        <a class="mini-button" href="./profile.html">Open privacy settings</a>
+      </div>
+      <div id="wrapped-root">
+        <section class="page-intro">
+          <p class="eyebrow">YEAR WRAPPED / 2026</p>
+          <h1><span id="w-name">Listener</span>,<br />this was your year.</h1>
+          <p>Sample summary for the prototype. Rhythm Haven creates one for every member at the end of the year.</p>
+        </section>
+        <section class="wrapped-hero" aria-label="Total listening hours">
+          <strong id="w-hours"></strong><span>HOURS LISTENED</span>
+        </section>
+        <div class="profile-grid">
+          <section class="dashboard-panel" aria-labelledby="w1"><p class="eyebrow">TOP SONGS</p><h2 id="w1">On repeat.</h2><ol class="rank-list" id="w-top-songs"></ol></section>
+          <section class="dashboard-panel" aria-labelledby="w2"><p class="eyebrow">TOP ARTISTS</p><h2 id="w2">Your voices.</h2><ol class="rank-list" id="w-top-artists"></ol></section>
+        </div>
+        <section class="dashboard-panel" aria-labelledby="w3"><p class="eyebrow">FAVOURITE GENRES</p><h2 id="w3">Your sound.</h2><ul class="bar-list" id="w-genres"></ul></section>
+        <div class="button-row"><button class="mini-button" id="w-share" type="button">Share my Wrapped</button></div>
+        <p class="action-feedback" id="w-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </main>
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / YEAR WRAPPED</span>
+      <a href="./profile.html">BACK TO PROFILE <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

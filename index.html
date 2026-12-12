@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>Rhythm Haven — A home for every sound</title>
+    <meta name="description" content="Find your next favourite sound with Rhythm Haven: a home for Malaysian music, global discoveries and independent artists." />
+    <meta property="og:title" content="Rhythm Haven — A home for every sound" />
+    <meta property="og:description" content="Find your next favourite sound with Rhythm Haven." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script src="./prefs.js"></script>
+    <script type="module" src="./script.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+
+    <!-- The tall track provides scroll space while the hero stays in view. -->
+    <div class="scroll-track" id="scroll-track">
+      <section class="hero-stage" id="hero" aria-labelledby="hero-title">
+        <div class="hero-wash" aria-hidden="true"></div>
+        <div class="hero-rule" aria-hidden="true"><span>+</span></div>
+        <canvas id="artwork-canvas" aria-hidden="true"></canvas>
+
+        <header class="topbar">
+          <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+            <svg viewBox="0 0 32 32" role="img" aria-label="Rhythm Haven soundwave logo">
+              <path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" />
+            </svg>
+            <span>RHYTHM HAVEN</span>
+          </a>
+          <nav class="site-nav" aria-label="Account and plan">
+            <a href="./subscription.html">PLANS</a>
+            <a href="./profile.html">PROFILE</a>
+            <a href="./user.html">SIGN IN</a>
+            <label class="saver-pill">
+              <input id="data-saver" type="checkbox" />
+              <span class="switch" aria-hidden="true"></span>
+              <span>DATA SAVER</span>
+            </label>
+          </nav>
+        </header>
+
+        <a class="start-hint" href="#content">START LISTENING <span aria-hidden="true">→</span></a>
+
+        <div class="hero-copy">
+          <h1 id="hero-title">
+            <span class="headline-line headline-first">A HOME FOR</span>
+            <span class="headline-line headline-second">EVERY SOUND</span>
+          </h1>
+          <p class="hero-caption">From the neighbourhood to everywhere.</p>
+        </div>
+
+        <!-- This grid is the complete, no-animation version of the hero. -->
+        <div class="static-cover-grid" id="static-cover-grid" aria-label="Featured sounds"></div>
+
+        <footer class="hero-footer">
+          <p>Find a new favourite, or give a local voice a bigger stage.</p>
+          <p class="genre-list">INDIE <span>/</span> MALAY <span>/</span> K-POP <span>/</span> HIP-HOP <span>/</span> CLASSICAL</p>
+          <span class="scroll-mark" aria-hidden="true">SCROLL TO EXPLORE <i></i></span>
+        </footer>
+        <div class="hover-label" id="hover-label" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <!-- These sections remain usable with keyboard, screen readers and data saver. -->
+    <main id="content" class="page-content">
+      <section class="plan-strip" id="plan-strip" aria-label="Your plan" role="status"></section>
+      <section class="welcome-row" aria-labelledby="welcome-title">
+        <div>
+          <p class="eyebrow">YOUR LISTENING SPACE / 001</p>
+          <h2 id="welcome-title">Make room for<br />something new.</h2>
+        </div>
+        <div class="welcome-side"><p class="welcome-note">A little local. A little unexpected. All yours to discover.</p><a class="text-link" href="./wrapped.html">YOUR YEAR WRAPPED <span aria-hidden="true">↗</span></a></div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="continue-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p>
+            <h2 id="continue-title">Continue listening</h2>
+          </div>
+          <span class="section-index">01 — 03</span>
+        </div>
+        <div class="track-grid track-grid-three" id="continue-grid"></div>
+      </section>
+
+      <section class="dashboard-section" aria-labelledby="new-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FRESH FROM THE HAVEN</p>
+            <h2 id="new-title">New releases</h2>
+          </div>
+          <span class="section-index">02 — 03</span>
+        </div>
+        <div class="track-grid track-grid-three" id="new-grid"></div>
+      </section>
+
+      <section class="discovery-row">
+        <section class="dashboard-section indie-section" aria-labelledby="indie-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MADE HERE, HEARD EVERYWHERE</p>
+              <h2 id="indie-title">Independent artists</h2>
+            </div>
+            <span class="section-index">03 — 03</span>
+          </div>
+          <div class="track-grid indie-grid" id="indie-grid"></div>
+        </section>
+        <aside class="points-card" aria-labelledby="points-title">
+          <p class="eyebrow">HAVEN REWARDS / <span id="home-plan-label">BASIC MEMBER</span></p>
+          <h2 id="points-title">Your listening<br />goes further.</h2>
+          <p class="points-total"><strong id="points-total">520</strong><span>POINTS · <span id="points-level">SILVER</span></span></p>
+          <p class="points-copy">Keep discovering local artists and earn points along the way.</p>
+          <a class="text-link" href="./subscription.html">EXPLORE PREMIUM <span aria-hidden="true">↗</span></a>
+        </aside>
+      </section>
+
+      <section class="plans-section" id="plans" aria-labelledby="plans-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LISTEN YOUR WAY</p>
+            <h2 id="plans-title">Find your plan.</h2>
+          </div>
+          <span class="section-index">MEMBERSHIP / 02</span>
+        </div>
+        <div class="plan-grid">
+          <article class="plan-card">
+            <p class="eyebrow">BASIC / ALWAYS FREE</p>
+            <h3>For every day listening.</h3>
+            <p class="plan-price">RM 0 <span>/ forever</span></p>
+            <ul>
+              <li>Explore every genre and playlist</li>
+              <li>Standard audio streaming</li>
+              <li>Support independent discoveries</li>
+            </ul>
+            <button class="plan-button plan-button-secondary" type="button" data-plan-choice="Basic">Keep Basic</button>
+          </article>
+          <article class="plan-card plan-card-featured">
+            <p class="eyebrow">PREMIUM / MORE ROOM TO LISTEN</p>
+            <h3>All sound, all yours.</h3>
+            <p class="plan-price">RM 14.90 <span>/ month</span></p>
+            <ul>
+              <li>Ad-free listening across your library</li>
+              <li>Higher-quality audio</li>
+              <li>Offline listening for your favourites</li>
+            </ul>
+            <a class="plan-button" href="./subscription.html">Choose Premium</a>
+          </article>
+        </div>
+        <p class="plan-feedback" id="plan-feedback" role="status" aria-live="polite">Demo plans only. See all features, discounts and the free trial on the <a href="./subscription.html">plans page</a>.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <p>Made for every sound, from here to everywhere.</p>
+      <span class="footer-links"><a href="./artist.html">ARTIST STUDIO</a> <a href="./logstaff.html">STAFF</a> <a href="./profile.html">YOUR HAVEN <span aria-hidden="true">↗</span></a></span>
+    </footer>
+  </body>
+</html>

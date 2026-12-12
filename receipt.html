@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>E-receipt — Rhythm Haven</title>
+    <meta name="description" content="Your paperless Rhythm Haven e-receipt." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Main navigation">
+        <a href="./index.html">HOME</a>
+        <a href="./subscription.html" aria-current="page">PLANS</a>
+        <a href="./artist.html">ARTIST STUDIO</a>
+        <a href="./profile.html">PROFILE</a>
+        <a href="./user.html" data-signout>SIGN OUT</a>
+      </nav>
+    </header>
+
+    <main class="inner-main receipt-main" id="main">
+      <section id="receipt-box" class="receipt-sheet" aria-live="polite"></section>
+      <div id="receipt-actions" class="button-row no-print" hidden>
+        <button class="mini-button" id="btn-email" type="button">Email me this receipt</button>
+        <button class="plan-button plan-button-secondary" id="btn-print" type="button">Save as PDF</button>
+        <a class="plan-button plan-button-secondary" href="./index.html">Start listening</a>
+      </div>
+      <p class="action-feedback" id="receipt-feedback" role="status" aria-live="polite"></p>
+    </main>
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / PAPERLESS BY DEFAULT</span>
+      <a href="./profile.html">YOUR PROFILE <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

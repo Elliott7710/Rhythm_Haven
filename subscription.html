@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>Plans — Rhythm Haven</title>
+    <meta name="description" content="Compare Rhythm Haven Basic and Premium plans, see your discounts and start a free trial." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Main navigation">
+        <a href="./index.html">HOME</a>
+        <a href="./subscription.html" aria-current="page">PLANS</a>
+        <a href="./artist.html">ARTIST STUDIO</a>
+        <a href="./profile.html">PROFILE</a>
+        <a href="./user.html" data-signout>SIGN OUT</a>
+      </nav>
+    </header>
+
+    <main class="inner-main" id="main">
+      <section class="page-intro">
+        <p class="eyebrow">MEMBERSHIP / BASIC OR PREMIUM</p>
+        <h1>Every listener<br />has a place here.</h1>
+        <p>Start free on Basic, or upgrade to Premium whenever you are ready. Prices below are sample assignment data.</p>
+      </section>
+
+      <section class="dashboard-panel" aria-labelledby="compare-title">
+        <h2 id="compare-title">Basic or Premium</h2>
+        <div class="table-wrap">
+          <table class="staff-table compare-table">
+            <thead><tr><th scope="col">FEATURE</th><th scope="col">BASIC (FREE)</th><th scope="col">PREMIUM (PAID MONTHLY)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Advertisements</th><td>With ads</td><td>Ad-free</td></tr>
+              <tr><th scope="row">Playback</th><td>Shuffle only</td><td>On demand: pick any song</td></tr>
+              <tr><th scope="row">Skips</th><td>Limited per hour</td><td>Unlimited</td></tr>
+              <tr><th scope="row">Audio quality</th><td>Standard</td><td>High quality</td></tr>
+              <tr><th scope="row">Lyrics</th><td>Limited</td><td>Full lyrics</td></tr>
+              <tr><th scope="row">Offline downloads</th><td>No</td><td>Yes</td></tr>
+              <tr><th scope="row">Loyalty points</th><td>—</td><td>1 point per RM 1 paid</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dashboard-panel" aria-labelledby="price-title">
+        <p class="eyebrow">DISCOUNTS AND PROMOTIONS</p>
+        <h2 id="price-title">Find your Premium price.</h2>
+        <fieldset class="choice-set">
+          <legend>Choose a Premium plan type</legend>
+          <div class="choice-grid" id="plan-type-group"></div>
+        </fieldset>
+        <label class="check-label resident-check"><input id="resident" type="checkbox" /> I am a Malaysian resident (10% off)</label>
+        <dl class="summary-list" aria-live="polite">
+          <div><dt>Plan</dt><dd id="sum-plan"></dd></div>
+          <div><dt>Plan price</dt><dd id="sum-base"></dd></div>
+          <div><dt>Resident discount</dt><dd id="sum-resident"></dd></div>
+          <div><dt>Loyalty level discount</dt><dd id="sum-level"></dd></div>
+          <div class="summary-total"><dt>Your price</dt><dd id="sum-total"></dd></div>
+        </dl>
+        <p class="prototype-note" id="level-name"></p>
+        <div class="button-row">
+          <a class="form-submit inline-submit" id="go-premium" href="./checkout.html">Go Premium <span aria-hidden="true">→</span></a>
+          <button class="plan-button plan-button-secondary" id="btn-trial" type="button">Start 7-day free trial</button>
+          <button class="plan-button plan-button-secondary" id="btn-basic" type="button">Continue as Basic</button>
+        </div>
+        <p class="prototype-note" id="trial-note">One free trial per account. No payment is collected for the trial.</p>
+        <p class="action-feedback" id="sub-feedback" role="status" aria-live="polite"></p>
+      </section>
+      <p class="prototype-note">Discount rules, prices and the trial are assumptions made for this assignment. No real payment is collected.</p>
+    </main>
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / MEMBERSHIP</span>
+      <a href="./index.html">BACK HOME <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

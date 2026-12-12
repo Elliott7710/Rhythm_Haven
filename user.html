@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101110" />
+    <title>Sign in — Rhythm Haven</title>
+    <meta name="description" content="Sign in or create a Rhythm Haven listener account." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./prefs.js"></script>
+    <script src="./pages.js" defer></script>
+    <script src="./flows.js" defer></script>
+  </head>
+  <body class="inner-page">
+    <a class="skip-link" href="#main">Skip to sign in</a>
+    <header class="inner-header">
+      <a class="brand" href="./index.html" aria-label="Rhythm Haven home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13v6M10 7v18M16 3v26M22 9v14M28 13v6" /></svg>
+        <span>RHYTHM HAVEN</span>
+      </a>
+      <nav class="inner-nav" aria-label="Main navigation">
+        <a href="./index.html">HOME</a>
+        <a href="./subscription.html">PLANS</a>
+        <a href="./logstaff.html">STAFF PORTAL</a>
+      </nav>
+    </header>
+
+    <main class="auth-layout" id="main">
+      <section class="auth-story" aria-labelledby="auth-story-title">
+        <p class="eyebrow">YOUR SOUND, YOUR SPACE</p>
+        <h1 id="auth-story-title">Come on in.<br />Your haven is here.</h1>
+        <p>Pick up where you left off, save the voices you love, and keep a little room for the unexpected.</p>
+        <div class="auth-stamp" aria-hidden="true"><span>RH</span><i></i><span>LISTEN LOCAL</span></div>
+      </section>
+
+      <section class="auth-panel" aria-label="Listener account">
+        <div id="login-view">
+          <p class="eyebrow">LISTENER ACCOUNT / 01</p>
+          <h2>Welcome back.</h2>
+          <p class="panel-note">Sign in to continue listening.</p>
+          <form id="login-form">
+            <label class="form-field">
+              <span>Email address</span>
+              <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label class="form-field">
+              <span>Password</span>
+              <input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+            </label>
+            <div class="form-options">
+              <label class="check-label"><input name="remember" type="checkbox" /> Remember me</label>
+              <button class="quiet-button" id="forgot-password" type="button">Forgot password?</button>
+            </div>
+            <button class="form-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-switch">New to Rhythm Haven? <button id="show-register" type="button">Create an account</button></p>
+        </div>
+
+        <div id="register-view" hidden>
+          <p class="eyebrow">START LISTENING / 02</p>
+          <h2>Make it yours.</h2>
+          <p class="panel-note">Create a free Basic listener account.</p>
+          <form id="register-form">
+            <label class="form-field">
+              <span>Your name</span>
+              <input name="name" type="text" autocomplete="name" minlength="2" placeholder="How should we call you?" required />
+            </label>
+            <label class="form-field">
+              <span>Email address</span>
+              <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+            </label>
+            <label class="form-field">
+              <span>Create a password</span>
+              <input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required />
+            </label>
+            <button class="form-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-switch">Already a member? <button id="show-login" type="button">Sign in</button></p>
+        </div>
+        <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+        <p class="prototype-note">This is a class prototype. Sign-in is simulated and no password is stored.</p>
+      </section>
+    </main>
+
+    <footer class="inner-footer">
+      <span>RHYTHM HAVEN / A HOME FOR EVERY SOUND</span>
+      <a href="./profile.html">ACCOUNT SETTINGS <span aria-hidden="true">↗</span></a>
+    </footer>
+  </body>
+</html>

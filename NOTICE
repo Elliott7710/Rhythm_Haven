@@ -1,0 +1,15 @@
+Rhythm Haven UI Prototype
+Copyright 2026 [Your name / group name]
+
+This project is a student prototype made for the Systems Analysis and Design
+(AAPP017-4-1-SYAD) assignment at Asia Pacific University of Technology and
+Innovation. Rhythm Haven is a fictional company from the assignment case study.
+
+Acknowledgements
+- The scroll-driven hero on the home page (a ribbon of cards that lands in a
+  grid) was inspired by a third-party portfolio page design. [Add the source
+  link and the author's name here.]
+- Three.js (https://threejs.org/) is loaded from a CDN and is licensed under
+  the MIT License.
+- Fonts DM Sans and IBM Plex Mono are loaded from Google Fonts and are licensed
+  under the SIL Open Font License.
